@@ -1,0 +1,12 @@
+{
+  "name": "eli5",
+  "version": "1.1.0",
+  "description": "Explain anything to any audience (kids, students, managers, engineers, family) and write clear lecture notes / handouts (讲义) pitched at the right level.",
+  "author": {
+    "name": "BiGbIgBBBB"
+  },
+  "homepage": "https://github.com/BiGbIgBBBB/ELI5",
+  "repository": "https://github.com/BiGbIgBBBB/ELI5",
+  "license": "MIT",
+  "keywords": ["explain", "eli5", "teaching", "lecture-notes", "handout", "讲义"]
+}

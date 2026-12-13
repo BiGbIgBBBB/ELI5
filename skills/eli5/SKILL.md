@@ -1,6 +1,6 @@
 ---
 name: eli5
-description: "Explain any topic, code, concept, or error tailored to a specific audience's level of understanding. Use this skill whenever the user says 'explain like I am', 'ELI5', 'explain this to my', 'break this down for', 'dumb it down', 'simplify this for', or asks you to explain something to a specific person or audience type (e.g., 'explain this to a manager', 'how would I explain this to my mom', 'make this understandable for a 5th grader'). Also trigger when the user mentions wanting to understand something at a particular level, or asks for an explanation targeting a non-technical audience. Even partial matches like 'explain to my wife' or 'tell my boss' should trigger this skill."
+description: "Explain any topic, code, concept, or error tailored to a specific audience's level of understanding. Use this skill whenever the user says 'explain like I am', 'ELI5', 'explain this to my', 'break this down for', 'dumb it down', 'simplify this for', or asks you to explain something to a specific person or audience type (e.g., 'explain this to a manager', 'how would I explain this to my mom', 'make this understandable for a 5th grader'). Also trigger when the user mentions wanting to understand something at a particular level, or asks for an explanation targeting a non-technical audience. Even partial matches like 'explain to my wife' or 'tell my boss' should trigger this skill. Also use it when writing or revising teaching material: lecture notes, handouts, course notes, tutorials, study guides, or explainer sections, including Chinese requests such as '讲义', '写讲义', '课程讲义', '教学笔记', '讲清楚', '通俗解释', '给本科生/研究生讲'."
 ---
 
 # Explain Like I Am... (ELI5)
@@ -94,6 +94,34 @@ For **business audiences** (managers, directors):
 - Professionals: Confident and clear. Respect their intelligence while bridging knowledge gaps.
 - Family: Patient, warm, conversational. Like explaining over dinner.
 
+## Writing Lecture Notes / Handouts (讲义)
+
+When the request is a lecture note, handout, tutorial or study guide rather than a one-off explanation, the audience is usually a grade level (e.g. 本科生 → College Student, 研究生 → Graduate school). Apply Steps 1-3, then follow these rules so the document reads clearly from top to bottom.
+
+### Page structure
+1. **Title + one-line purpose** — what the reader will be able to do after reading.
+2. **Prerequisites** — the 2-4 things the reader must already know, each with a one-line reminder.
+3. **Learning objectives** — 3-5 concrete, checkable goals ("derive…", "estimate…", "explain why…").
+4. **Body sections**, one idea per section, each following: motivation/question → intuition or analogy → formal statement → worked example → takeaway.
+5. **Summary** — key results and formulas in one box or short list.
+6. **Common pitfalls** — misconceptions and sign/unit/convention traps.
+7. **Check yourself** — 2-5 short questions (answers or hints at the end).
+
+### Clarity rules
+- **Why before how**: open each section with the question it answers; never start with a definition the reader has no reason to care about.
+- **Define every symbol at first use**, with units. Keep notation consistent across the whole note; add a notation table if more than ~8 symbols appear.
+- **Number important equations** and refer back to them by number; after each key equation, state in words what it means and when it fails.
+- **Show the key steps of derivations**; skip only algebra the target level can do unaided, and say what was skipped ("expanding to first order in δ…").
+- **Concrete numbers**: include at least one worked example with realistic values and an order-of-magnitude sanity check.
+- **Figures**: each figure has a caption that states what to look at and the conclusion; reference it in the text. Plot labels in English.
+- **Signposting**: short transitions ("So far we… Next we…") between sections; headings that are statements or questions, not single nouns.
+- **Scope honestly**: mark simplifications and approximations explicitly and point to where the full treatment lives.
+- **Language**: write in the user's language. For Chinese notes, keep standard English technical terms in parentheses at first use, e.g. 群速度色散（group velocity dispersion, GVD）.
+- **Length**: prefer more short sections over a few long ones; paragraphs of 3-6 sentences.
+
+### Format
+Use the format the user asks for or the project already uses (Markdown, LaTeX, Jupyter, slides). In LaTeX, use `\section`/`\subsection`, `equation` environments with `\label`, and a boxed or itemized summary. Do not invent citations; if a reference is needed and unknown, leave a clearly marked placeholder.
+
 ## Examples
 
 **User says**: "ELI5 what a database index is"
@@ -103,6 +131,10 @@ For **business audiences** (managers, directors):
 **User says**: "Explain this API rate limiting to my manager"
 **Audience**: Manager
 **Response style**: "The API has a speed limit — we can only make 100 requests per minute. Right now we're hitting that limit during peak hours, which means some user requests are failing. We have two options: optimize our code to make fewer calls (1-2 days of work), or pay for a higher tier ($X/month). I'd recommend..."
+
+**User says**: "给研究生写一份关于光学相干断层成像（OCT）轴向分辨率的讲义"
+**Audience**: Graduate school, lecture-note mode
+**Response style**: A Chinese handout opening with the question "为什么光源带宽越宽，轴向分辨率越好？", prerequisites (coherence, Fourier transform), objectives, an intuitive picture of the coherence gate, the derivation of Δz = (2 ln2/π)·λ₀²/Δλ with every symbol defined, a worked example (λ₀ = 1310 nm, Δλ = 100 nm → Δz ≈ 7.6 μm in air), pitfalls (air vs. tissue index, FWHM conventions), and check-yourself questions.
 
 **User says**: "Break down this React useEffect hook for a college student"
 **Audience**: College Student
