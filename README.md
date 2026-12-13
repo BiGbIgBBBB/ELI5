@@ -41,7 +41,21 @@ This repo is both a Claude Code plugin and a one-plugin marketplace, so you can 
 
 ### Option A — Plugin (recommended, auto-updates)
 
-In Claude Code:
+**One command per computer** (macOS / Linux; needs Python 3):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/BiGbIgBBBB/ELI5/main/scripts/setup-claude-settings.py | python3 -
+```
+
+Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/BiGbIgBBBB/ELI5/main/scripts/setup-claude-settings.py | python -
+```
+
+This adds the marketplace with auto-update on and enables the plugin in `~/.claude/settings.json` (other settings are kept; the old file is backed up). Start a new Claude Code session and the plugin installs itself. Undo with `--remove` (run the script from a clone: `python3 scripts/setup-claude-settings.py --remove`).
+
+Or do the same by hand in Claude Code:
 
 ```
 /plugin marketplace add BiGbIgBBBB/ELI5
