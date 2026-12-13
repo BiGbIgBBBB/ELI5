@@ -1,0 +1,16 @@
+{
+  "name": "eli5-marketplace",
+  "owner": {
+    "name": "BiGbIgBBBB"
+  },
+  "metadata": {
+    "description": "ELI5 skill packaged as a Claude Code plugin."
+  },
+  "plugins": [
+    {
+      "name": "eli5",
+      "source": "./",
+      "description": "Explain anything to any audience and write clear lecture notes / handouts (讲义) pitched at the right level."
+    }
+  ]
+}

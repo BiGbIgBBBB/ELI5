@@ -36,6 +36,18 @@
         "Explanation follows a logical, sequential flow that builds understanding progressively",
         "Language and vocabulary are appropriate for a 5th grader — not too babyish, not too advanced"
       ]
+    },
+    {
+      "id": 3,
+      "name": "lecture-notes-gvd-undergrad",
+      "prompt": "写一份给本科生的讲义，讲清楚光纤中的群速度色散（GVD）",
+      "audience": "College Student (lecture-note mode)",
+      "assertions": [
+        "Has handout structure: stated prerequisites or learning objectives, body sections, a summary, and check-yourself questions",
+        "Every symbol in the key equations (e.g. beta_2, D, group velocity) is defined with units at first use",
+        "Includes at least one worked numerical example with realistic values",
+        "Written in Chinese, with the English technical term given in parentheses at first use (e.g. group velocity dispersion)"
+      ]
     }
   ]
 }

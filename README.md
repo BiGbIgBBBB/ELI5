@@ -37,14 +37,49 @@ The skill detects the target audience from your prompt and calibrates:
 
 ## Installation
 
-Copy the skill into your Claude Code skills directory:
+This repo is both a Claude Code plugin and a one-plugin marketplace, so you can pick the option that keeps it in sync the way you want.
+
+### Option A — Plugin (recommended, auto-updates)
+
+**One command per computer** (macOS / Linux; needs Python 3):
 
 ```bash
-git clone https://github.com/DreambigOu/ELI5.git
-cp -r ELI5/skills/eli5 ~/.claude/skills/eli5
+curl -fsSL https://raw.githubusercontent.com/BiGbIgBBBB/ELI5/main/scripts/setup-claude-settings.py | python3 -
 ```
 
-Then use it in Claude Code by saying things like "ELI5 this" or "explain this to my manager."
+Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/BiGbIgBBBB/ELI5/main/scripts/setup-claude-settings.py | python -
+```
+
+This adds the marketplace with auto-update on and enables the plugin in `~/.claude/settings.json` (other settings are kept; the old file is backed up). Start a new Claude Code session and the plugin installs itself. Undo with `--remove` (run the script from a clone: `python3 scripts/setup-claude-settings.py --remove`).
+
+Or do the same by hand in Claude Code:
+
+```
+/plugin marketplace add BiGbIgBBBB/ELI5
+/plugin install eli5@eli5-marketplace
+```
+
+Then turn on auto-update for `eli5-marketplace` in `/plugin` → Marketplaces. Every push to this repo then reaches Claude Code at startup. To update by hand: `/plugin marketplace update eli5-marketplace`.
+
+To have it in every Claude Code session, including cloud sessions on claude.ai/code, add this GitHub repo as a plugin in your claude.ai account's plugin settings; it is then synced like your other account plugins.
+
+### Option B — Symlink a local clone (for editing the skill)
+
+```bash
+git clone https://github.com/BiGbIgBBBB/ELI5.git
+ELI5/scripts/install-skill.sh
+```
+
+The script links `~/.claude/skills/eli5` to the clone (backing up any old copy), so edits and `git pull` take effect in the next Claude Code session. Re-run it anytime: it pulls and re-links.
+
+Don't use both options at once, or the skill loads twice.
+
+### Usage
+
+Use it in Claude Code by saying things like "ELI5 this", "explain this to my manager", or "写一份给研究生的讲义，讲清楚 …". In lecture-note mode the skill writes prerequisites, learning objectives, why-before-how sections with every symbol defined, a worked example, a summary, common pitfalls, and check-yourself questions.
 
 ## Evaluations
 
